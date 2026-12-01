@@ -1,0 +1,15 @@
+{
+  "name": "watataps-client",
+  "version": "0.1.0",
+  "description": "WATATAPS CLIENT - Minecraft macro bot app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "mineflayer": "latest"
+  },
+  "devDependencies": {
+    "electron": "latest"
+  }
+}

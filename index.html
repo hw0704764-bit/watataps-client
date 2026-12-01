@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8">
+<body style="font-family:sans-serif;background:#111;color:#eee;padding:16px">
+<h2>WATATAPS CLIENT</h2>
+<input id="host" placeholder="server ip" value="">
+<input id="port" placeholder="port" value="25565" size="6">
+<input id="user" placeholder="Microsoft email">
+<input id="ver" placeholder="version (1.21.11)" size="10">
+<label><input type="checkbox" id="rc"> auto reconnect</label>
+<button onclick="connect()">Connect</button>
+<button onclick="api.disconnect()">Disconnect</button>
+<h3>Macro (one command per line, "wait 5" = 5 seconds)</h3>
+<textarea id="macro" rows="7" style="width:100%">/home base
+wait 5
+/sell all</textarea>
+<label><input type="checkbox" id="loop"> loop</label>
+<button onclick="run()">Run</button>
+<button onclick="api.stop()">Stop</button>
+<pre id="log" style="background:#000;height:230px;overflow:auto;padding:8px"></pre>
+<script>
+const $ = id => document.getElementById(id)
+api.onLog(t => { $('log').textContent += t + '\n'; $('log').scrollTop = 1e9 })
+function connect() {
+  api.connect({ host: $('host').value, port: $('port').value,
+    username: $('user').value, version: $('ver').value, autoReconnect: $('rc').checked })
+}
+function run() {
+  const steps = $('macro').value.split('\n').map(l => l.trim()).filter(Boolean)
+    .map(l => l.toLowerCase().startsWith('wait ') ? { wait: parseFloat(l.slice(5)) } : { text: l })
+  api.run({ steps, loop: $('loop').checked })
+}
+</script>
